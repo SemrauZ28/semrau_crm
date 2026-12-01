@@ -29,7 +29,8 @@ def get_organization_extras(organization: str) -> dict:
 	org_customer = frappe.db.get_value(ORG, organization, "erpnext_customer")
 	if org_customer:
 		customers.add(org_customer)
-	if deals:
+	# Feld existiert nur, wenn die ERPNext-Integration im CRM aktiviert wurde.
+	if deals and frappe.get_meta("CRM Deal").has_field("erpnext_customer"):
 		for c in frappe.get_all(
 			"CRM Deal", filters={"name": ["in", deals], "erpnext_customer": ["is", "set"]}, pluck="erpnext_customer"
 		):
